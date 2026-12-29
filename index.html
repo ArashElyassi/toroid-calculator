@@ -240,6 +240,34 @@ $("rFb").textContent=isFinite(Bs)?(Bs<0.45?"شبیه فریت":"شبیه پود�
 lastB=Bs;$("sendB").disabled=!isFinite(Bs);
 }
 
+
+/* Persist calculator inputs locally on this device */
+var STORAGE_KEY = "toroid-calculator-inputs-v1";
+function restoreInputs(){
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    document.querySelectorAll("input[id], select[id]").forEach(function(el){
+      if (Object.prototype.hasOwnProperty.call(saved, el.id)) el.value = saved[el.id];
+    });
+  } catch (err) {
+    console.warn("Could not restore saved calculator values:", err);
+  }
+}
+function saveInputs(){
+  try {
+    var values = {};
+    document.querySelectorAll("input[id], select[id]").forEach(function(el){
+      values[el.id] = el.value;
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(values));
+  } catch (err) {
+    console.warn("Could not save calculator values:", err);
+  }
+}
+restoreInputs();
+document.addEventListener("input", saveInputs);
+document.addEventListener("change", saveInputs);
+
 document.querySelectorAll(".tab").forEach(function(tab){
   tab.addEventListener("click",function(){
     var target=tab.getAttribute("data-tab");
