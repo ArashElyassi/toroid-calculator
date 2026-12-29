@@ -1,5 +1,5 @@
-const CACHE_NAME = "toroid-calculator-v2";
-const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./apple-touch-icon.png"];
+const CACHE_NAME = "toroid-calculator-v3";
+const APP_SHELL = ["./", "./index.html", "./manifest.json", "./icon.svg", "./apple-touch-icon-v2.png"];
 
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_SHELL)));
