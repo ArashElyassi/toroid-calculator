@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>ماشین‌حساب هسته‌ی ترویید ناشناس</title>
+<meta name="claude:search" content="ماشین‌حساب فارسی برای هسته‌ی ترویید ناشناس. با تعداد دور و اندوکتانس اندازه‌گیری‌شده مقدار AL و نفوذپذیری مؤثر را می‌دهد، تعداد دور لازم برای اندوکتانس هدف و چگالی شار را حساب می‌کند و اندوکتانس را از فرکانس LC‌متر محاسبه می‌کند. شبیه ابزار toroid core AL calculator.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap">
+<style>
+:root{
+  --bg:#f2f5f4;--card:#fff;--fg:#182226;--mut:#5b6b70;--bd:#d5dedd;
+  --ac:#0f7b8a;--ac-soft:#e6f3f4;--ok:#2f7d32;--wn:#b45309;--er:#b3261e;
+  color-scheme:light;box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#101719;--card:#182226;--fg:#e6eeee;--mut:#9bb0b4;--bd:#2a3a3f;
+  --ac:#4fc3d4;--ac-soft:#20383d;--ok:#7bd17f;--wn:#f0b45a;--er:#ff8a80;color-scheme:dark
+}}
+:root[data-theme="dark"]{--bg:#101719;--card:#182226;--fg:#e6eeee;--mut:#9bb0b4;--bd:#2a3a3f;--ac:#4fc3d4;--ac-soft:#20383d;--ok:#7bd17f;--wn:#f0b45a;--er:#ff8a80;color-scheme:dark}
+:root[data-theme="light"]{color-scheme:light}
+html{scroll-padding-top:16px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.7 Vazirmatn,Tahoma,system-ui,sans-serif}
+main{width:min(100%,780px);margin:0 auto;padding:24px 18px calc(40px + env(safe-area-inset-bottom,0px))}
+header{padding:10px 2px 22px}
+h1{font-size:clamp(1.35rem,5vw,1.8rem);line-height:1.45;margin:0 0 7px;font-weight:600;letter-spacing:-.3px}
+.sub{color:var(--mut);margin:0;max-width:60ch;font-size:.92rem}
+section{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;margin:0 0 14px;box-shadow:0 2px 10px rgba(20,40,45,.035)}
+h2{font-size:1.08rem;line-height:1.55;margin:0 0 6px;font-weight:600}
+.hint{color:var(--mut);font-size:.88rem;margin:0 0 16px;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
+label{display:block;min-width:0;font-size:.86rem;line-height:1.6;color:var(--mut)}
+.row{display:flex;gap:7px;margin-top:5px;min-width:0}
+input,select{width:100%;min-width:0;height:46px;font:inherit;font-size:16px;color:var(--fg);background:var(--bg);border:1px solid var(--bd);border-radius:10px;padding:8px 11px;direction:ltr;text-align:left;transition:border-color .15s,box-shadow .15s}
+input{margin-top:5px;appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+select{width:auto;min-width:76px;margin-top:0;padding:7px 9px}
+.row input{flex:1;margin-top:0}
+input:focus,select:focus{border-color:var(--ac);outline:0;box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 16%,transparent)}
+dl{margin:17px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+dt,dd{min-width:0}
+dt{color:var(--mut);font-size:.78rem;line-height:1.55;align-self:end}
+dd{margin:0;padding:7px 9px;background:var(--bg);border:1px solid var(--bd);border-radius:9px;font-weight:600;font-size:.9rem;direction:ltr;text-align:right;overflow-wrap:anywhere;min-height:39px;display:flex;align-items:center;justify-content:flex-end}
+.st{font-weight:600;margin-top:13px;padding:9px 11px;border-radius:9px;background:var(--bg);font-size:.9rem}
+.ok{color:var(--ok)}.wn{color:var(--wn)}.er{color:var(--er)}
+button{font:inherit;font-size:.9rem;font-weight:600;min-height:46px;margin-top:14px;background:var(--ac);color:#fff;border:0;border-radius:10px;padding:9px 17px;cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.note{color:var(--mut);font-size:.82rem;margin:13px 0 0;line-height:1.85}
+@media(min-width:640px){main{padding-top:32px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}section{padding:22px}}
+@media(max-width:420px){
+  main{padding:17px 12px calc(30px + env(safe-area-inset-bottom,0px))}
+  header{padding:7px 3px 17px}
+  section{padding:16px 13px;border-radius:13px;margin-bottom:11px}
+  .grid{gap:12px 9px}
+  label{font-size:.81rem}
+  input,select{height:45px;padding-left:8px;padding-right:8px}
+  select{min-width:66px}
+  dl{gap:7px}
+  dt{font-size:.74rem}
+  dd{font-size:.84rem;padding:6px 7px}
+}
+@media(max-width:340px){.grid{grid-template-columns:1fr}dl{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+
+/* Single-window tab navigation */
+.tabs{display:flex;gap:7px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;
+  position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 2px 11px;margin:0 0 12px;
+  border-bottom:1px solid var(--bd);-webkit-overflow-scrolling:touch}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:1 0 auto;min-width:0;white-space:nowrap;margin:0;min-height:42px;padding:7px 14px;
+  border:1px solid var(--bd);background:var(--card);color:var(--mut);border-radius:10px;font-size:.86rem}
+.tab.active{background:var(--ac);border-color:var(--ac);color:#fff}
+.tab-panel[hidden]{display:none}
+.tab-panel>section{margin-bottom:0}
+.tool-card{padding:16px}
+.tool-card h2{font-size:1rem}
+.tool-card .hint{margin-bottom:10px}
+.tool-card .grid{gap:9px 10px}
+.tool-card label{font-size:.8rem}
+.tool-card input,.tool-card select{height:40px;font-size:15px;padding:6px 8px}
+.tool-card select{min-width:62px}
+.tool-card dl{margin-top:12px;gap:7px}
+.subsection-divider{height:1px;background:var(--bd);margin:18px 0}
+@media(max-width:420px){
+  .tabs{margin-left:-12px;margin-right:-12px;padding-left:12px;padding-right:12px}
+  .tab{font-size:.8rem;padding:6px 12px;min-height:40px}
+  .tool-card{padding:14px 12px}
+  .tool-card .grid{gap:9px 8px}
+  .tool-card label{font-size:.76rem}
+  .tool-card input,.tool-card select{height:39px;font-size:15px}
+}
+
+
+/* Compact geometry layout: three dimensions on one row, two results on one row */
+.tool-card .geometry-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tool-card .geometry-inputs label{min-width:0;width:100%;font-size:.76rem;white-space:normal;overflow-wrap:anywhere}
+.tool-card .geometry-inputs input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.tool-card .geometry-results{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr) minmax(0,1fr) minmax(0,1.05fr);gap:6px;align-items:center}
+.tool-card .geometry-results dt{font-size:.7rem;line-height:1.35;align-self:center}
+.tool-card .geometry-results dd{font-size:.76rem;min-height:36px;padding:5px 6px;white-space:nowrap}
+@media(max-width:420px){
+  .tool-card .geometry-inputs{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+  .tool-card .geometry-inputs label{min-width:0;width:100%;font-size:.69rem;white-space:normal;overflow-wrap:anywhere}
+  .tool-card .geometry-inputs input{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;padding:5px 4px;font-size:14px}
+  .tool-card .geometry-results{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr) minmax(0,.95fr) minmax(0,1.05fr);gap:4px}
+  .tool-card .geometry-results dt{font-size:.64rem}
+  .tool-card .geometry-results dd{font-size:.69rem;padding:4px 3px}
+}
+
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>ماشین‌حساب هسته‌ی ترویید ناشناس</h1>
+<p class="sub">ابزار اندازه‌گیری، شناسایی و طراحی سیم‌پیچ هسته‌های تروییدی</p>
+</header>
+
+
+<nav class="tabs" role="tablist" aria-label="بخش‌های ماشین‌حساب">
+  <button class="tab active" type="button" role="tab" id="tab-core" aria-controls="panel-core" aria-selected="true" data-tab="panel-core">هسته و AL</button>
+  <button class="tab" type="button" role="tab" id="tab-design" aria-controls="panel-design" aria-selected="false" data-tab="panel-design">طراحی سیم‌پیچ</button>
+  <button class="tab" type="button" role="tab" id="tab-pulse" aria-controls="panel-pulse" aria-selected="false" data-tab="panel-pulse">تست پالس</button>
+  <button class="tab" type="button" role="tab" id="tab-lc" aria-controls="panel-lc" aria-selected="false" data-tab="panel-lc">LC متر</button>
+</nav>
+<div class="tab-panel active" id="panel-core" role="tabpanel" aria-labelledby="tab-core"><section class="tool-card">
+
+<h2>۱. ابعاد هسته (میلی‌متر)</h2>
+<p class="hint">ابعاد بدون روکش دقیق‌تر است.</p>
+<div class="grid geometry-inputs">
+<label>قطر خارجی OD<input id="od" type="number" step="any" value="" inputmode="decimal"></label>
+<label>قطر داخلی ID<input id="id" type="number" step="any" value="" inputmode="decimal"></label>
+<label>ارتفاع H<input id="h" type="number" step="any" value="" inputmode="decimal"></label>
+</div>
+<dl class="geometry-results"><dt>سطح مقطع Ae</dt><dd id="rAe">-</dd><dt>طول مسیر مغناطیسی le</dt><dd id="rLe">-</dd></dl>
+
+<div class="subsection-divider"></div>
+
+<h2>۲. سیم‌پیچ آزمایشی: به‌دست آوردن AL</h2>
+<div class="grid">
+<label>تعداد دور N<input id="n0" type="number" step="any" value="" inputmode="decimal"></label>
+<label>اندوکتانس اندازه‌گیری‌شده با اندوکتانس متر<span class="row"><input id="l0" type="number" step="any" value="" inputmode="decimal"><select id="u0"><option value="1e-9">nH</option><option value="1e-6" selected>µH</option><option value="1e-3">mH</option></select></span></label>
+</div>
+<div class="grid">
+<label>دور دوم N2 (صحت سنجی)<input id="n2" type="number" step="any" value="" inputmode="decimal"></label>
+<label>اندوکتانس دوم L2 (همان واحد)<input id="l2" type="number" step="any" value="" inputmode="decimal"></label>
+</div>
+<dl><dt>AL</dt><dd id="rAL">-</dd><dt>نفوذپذیری مؤثر μe</dt><dd id="rMu">-</dd><dt>خانواده‌ی احتمالی</dt><dd id="rFam" style="direction:rtl">-</dd><dt>صحت‌سنجی AL</dt><dd id="rChk" style="direction:rtl">-</dd></dl>
+<p class="note">AL به فرکانس اندازه‌گیری وابسته است. با همان فرکانسی که در مصرف واقعی می‌خواهید، اندازه بگیرید.</p>
+
+</section></div>
+<div class="tab-panel" id="panel-design" role="tabpanel" aria-labelledby="tab-design" hidden><section>
+<h2>۳. طراحی سیم‌پیچ</h2>
+<p class="hint">اندوکتانس هدف را بدهید تا تعداد دور و وضعیت اشباع را ببینید. برای بررسی اشباع، ابعاد هسته لازم است.</p>
+<div class="grid">
+<label>اندوکتانس هدف<span class="row"><input id="lt" type="number" step="any" value="" inputmode="decimal"><select id="ut"><option value="1e-6">µH</option><option value="1e-3" selected>mH</option><option value="1">H</option></select></span></label>
+<label>جریان پیک I (A)<input id="ip" type="number" step="any" value="" inputmode="decimal"></label>
+<label>Bsat هسته (mT)<input id="bs" type="number" step="any" value="300" inputmode="decimal"></label>
+</div>
+<dl><dt>دور لازم</dt><dd id="rN">-</dd><dt>اندوکتانس با دور گردشده</dt><dd id="rLa">-</dd><dt>چگالی شار B</dt><dd id="rB">-</dd><dt>شدت میدان H</dt><dd id="rH">-</dd></dl>
+<div class="st" id="rSt"></div>
+<p class="note">Bsat حدودی: فریت منگنز‌روی ۳۰۰ تا ۴۰۰ mT، پودر آهن ۱۰۰۰ mT یا بیشتر، ولی در پودر آهن اندوکتانس زودتر با جریان DC افت می‌کند.</p>
+</section></div>
+<div class="tab-panel" id="panel-pulse" role="tabpanel" aria-labelledby="tab-pulse" hidden><section>
+<h2>۴. تست پالس: Isat و Bsat</h2>
+<p class="hint">همان سلف آزمایشی بخش ۲ را با یک موسفت و ولتاژ ثابت V پالس بدهید و جریان را روی مقاومت سری حدود ۱Ω با اسیلوسکوپ ببینید. زمانی را که شیب جریان ناگهان تند می‌شود (زانو) بخوانید.</p>
+<div class="grid">
+<label>ولتاژ روی سلف V (ولت)<input id="vp" type="number" step="any" value="" inputmode="decimal"></label>
+<label>زمان زانو t (µs)<input id="tp" type="number" step="any" value="" inputmode="decimal"></label>
+</div>
+<dl><dt>Isat</dt><dd id="rIs">-</dd><dt>Bsat</dt><dd id="rBs">-</dd><dt>Hsat</dt><dd id="rHs">-</dd><dt>خانواده از روی Bsat</dt><dd id="rFb" style="direction:rtl">-</dd></dl>
+<button id="sendB" type="button" disabled>انتقال Bsat به بخش ۳</button>
+<p class="note">رابطه‌ها: Isat = V·t/L و Bsat = V·t/(N·Ae). هسته‌های پودر آهن زانوی واضح ندارند و تدریجی اشباع می‌شوند، پس عدد آن‌ها تقریبی است. ولتاژ پالس را آن‌قدر بگیرید که زانو در چند ده µs دیده شود.</p>
+</section></div>
+<div class="tab-panel" id="panel-lc" role="tabpanel" aria-labelledby="tab-lc" hidden><section>
+<h2>محاسبه‌ی L از فرکانس LC‌متر</h2>
+<p class="hint">روش کالیبراسیون دو نقطه‌ای: یک بار بدون Ccal و یک بار با خازن مرجع موازی.</p>
+<div class="grid">
+<label>f1 بدون Ccal (kHz)<input id="f1" type="number" step="any" value="" inputmode="decimal"></label>
+<label>f2 با Ccal (kHz)<input id="f2" type="number" step="any" value="" inputmode="decimal"></label>
+<label>Ccal (nF)<input id="cc" type="number" step="any" value="10" inputmode="decimal"></label>
+</div>
+<dl><dt>C0 (تانک)</dt><dd id="rC0">-</dd><dt>اندوکتانس L</dt><dd id="rLf">-</dd></dl>
+<button id="send" type="button" disabled>انتقال L به بخش ۲</button>
+</section></div>
+</main>
+<script>
+(function(){
+var MU0=4e-7*Math.PI,$=function(i){return document.getElementById(i)};
+function v(i){var x=parseFloat($(i).value);return isFinite(x)?x:NaN}
+function fmt(x,d){if(!isFinite(x))return "-";return x.toLocaleString("en-US",{maximumSignificantDigits:d||4})}
+function fmtL(h){var a=Math.abs(h);if(a<1e-6)return fmt(h*1e9)+" nH";if(a<1e-3)return fmt(h*1e6)+" µH";if(a<1)return fmt(h*1e3)+" mH";return fmt(h)+" H"}
+var lastL=NaN,lastB=NaN;
+function fam(m){if(!isFinite(m))return "-";if(m<12)return "پودر آهن کم‌μ (مثل نوع 10، 6 یا 17)";if(m<120)return "پودر آهن (مثل 2، 26، 52) یا فریت Ni-Zn کم‌μ";if(m<1500)return "فریت Ni-Zn (مثل 43 یا 61) یا Mn-Zn کم‌μ";return "فریت Mn-Zn (مثل 77 یا 3C90)"}
+function calc(){
+var od=v("od"),id=v("id"),h=v("h"),Ae=NaN,le=NaN;
+if(od>id&&id>0&&h>0){Ae=h*(od-id)/2*1e-6;le=Math.PI*(od-id)/Math.log(od/id)*1e-3}
+$("rAe").textContent=isFinite(Ae)?fmt(Ae*1e6)+" mm²":"-";
+$("rLe").textContent=isFinite(le)?fmt(le*1e3)+" mm":"-";
+var n0=v("n0"),l0=v("l0")*parseFloat($("u0").value),AL=NaN;
+if(n0>0&&l0>0)AL=l0/(n0*n0);
+$("rAL").textContent=isFinite(AL)?fmt(AL*1e9)+" nH/N²":"-";
+$("rMu").textContent=(isFinite(AL)&&isFinite(Ae))?fmt(AL*le/(MU0*Ae)):"-";
+var lt=v("lt")*parseFloat($("ut").value),N=NaN,Nc=NaN,La=NaN;
+if(lt>0&&isFinite(AL)){N=Math.sqrt(lt/AL);Nc=Math.ceil(N);La=AL*Nc*Nc}
+$("rN").textContent=isFinite(N)?fmt(N,4)+" (گردشده: "+Nc+")":"-";
+$("rLa").textContent=isFinite(La)?fmtL(La):"-";
+var ip=v("ip"),bs=v("bs"),st=$("rSt");
+st.textContent="";st.className="st";
+if(isFinite(Nc)&&isFinite(Ae)&&ip>0){
+var B=La*ip/(Nc*Ae),H=Nc*ip/le;
+$("rB").textContent=fmt(B*1e3)+" mT";$("rH").textContent=fmt(H)+" A/m";
+if(bs>0){var r=B*1e3/bs;
+if(r<0.7){st.textContent="فاصله‌ی ایمن تا اشباع دارید.";st.className="st ok"}
+else if(r<1){st.textContent="نزدیک اشباع است. دور را کم یا هسته را بزرگ‌تر کنید.";st.className="st wn"}
+else{st.textContent="هسته اشباع می‌شود. اندوکتانس واقعی بسیار کمتر خواهد بود.";st.className="st er"}}
+}else{$("rB").textContent="-";$("rH").textContent="-"}
+var f1=v("f1")*1e3,f2=v("f2")*1e3,cc=v("cc")*1e-9,C0=NaN;lastL=NaN;
+if(f1>f2&&f2>0&&cc>0){C0=cc/((f1/f2)*(f1/f2)-1);lastL=1/(Math.pow(2*Math.PI*f1,2)*C0)}
+$("rC0").textContent=isFinite(C0)?fmt(C0*1e12)+" pF":"-";
+$("rLf").textContent=isFinite(lastL)?fmtL(lastL):(f1>0&&f2>0?"f1 باید از f2 بزرگ‌تر باشد":"-");
+$("send").disabled=!isFinite(lastL);
+var mu=(isFinite(AL)&&isFinite(Ae))?AL*le/(MU0*Ae):NaN;
+$("rFam").textContent=fam(mu);
+var n2=v("n2"),l2=v("l2")*parseFloat($("u0").value),ck=$("rChk");
+if(n0>0&&l0>0&&n2>0&&l2>0&&n2!==n0){var ex=Math.pow(n2/n0,2),rt=l2/l0,dv=(rt/ex-1)*100;ck.textContent="L2/L1 = "+fmt(rt,3)+" (انتظار "+fmt(ex,3)+"): "+(Math.abs(dv)<5?"AL قابل اعتماد است":"اختلاف "+fmt(Math.abs(dv),2)+"٪، سیم‌پیچی یا خازن پارازیتی را بررسی کنید")}else{ck.textContent="-"}
+var vp=v("vp"),tp=v("tp")*1e-6,Bs=NaN,Is=NaN,Hs=NaN;
+if(vp>0&&tp>0&&l0>0&&n0>0&&isFinite(Ae)){Is=vp*tp/l0;Bs=vp*tp/(n0*Ae);Hs=n0*Is/le}
+$("rIs").textContent=isFinite(Is)?fmt(Is)+" A":"-";
+$("rBs").textContent=isFinite(Bs)?fmt(Bs*1e3)+" mT":"-";
+$("rHs").textContent=isFinite(Hs)?fmt(Hs)+" A/m":"-";
+$("rFb").textContent=isFinite(Bs)?(Bs<0.45?"شبیه فریت":"شبیه پودر آهن یا آلیاژ"):"-";
+lastB=Bs;$("sendB").disabled=!isFinite(Bs);
+}
+
+document.querySelectorAll(".tab").forEach(function(tab){
+  tab.addEventListener("click",function(){
+    var target=tab.getAttribute("data-tab");
+    document.querySelectorAll(".tab").forEach(function(t){
+      var active=t===tab;
+      t.classList.toggle("active",active);
+      t.setAttribute("aria-selected",active?"true":"false");
+    });
+    document.querySelectorAll(".tab-panel").forEach(function(panel){
+      var active=panel.id===target;
+      panel.hidden=!active;
+      panel.classList.toggle("active",active);
+    });
+  });
+});
+
+document.addEventListener("input",calc);
+$("send").addEventListener("click",function(){if(!isFinite(lastL))return;$("u0").value="1e-6";$("l0").value=+(lastL*1e6).toPrecision(5);calc()});
+$("sendB").addEventListener("click",function(){if(!isFinite(lastB))return;$("bs").value=+(lastB*1e3).toPrecision(4);calc()});
+calc();
+})();
+</script>
+</body>
+</html>
