@@ -110,6 +110,11 @@ button:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
 }
 
 </style>
+
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
 </head>
 <body>
 <main>
@@ -256,6 +261,16 @@ $("send").addEventListener("click",function(){if(!isFinite(lastL))return;$("u0")
 $("sendB").addEventListener("click",function(){if(!isFinite(lastB))return;$("bs").value=+(lastB*1e3).toPrecision(4);calc()});
 calc();
 })();
+</script>
+
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
 </script>
 </body>
 </html>
