@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "ماشین‌حساب هسته ترویید",
-  "short_name": "Toroid Calc",
-  "description": "ماشین‌حساب طراحی و بررسی هسته‌های ترویید",
+  "name": "ماشین‌حساب هسته مغناطیسی",
+  "short_name": "Core Calc",
+  "description": "ماشین‌حساب طراحی و بررسی هسته‌های ترویید، EE و EI",
   "lang": "fa",
   "dir": "rtl",
   "start_url": "./",
@@ -13,7 +13,7 @@
   "theme_color": "#111827",
   "icons": [
     {
-      "src": "/toroid-calculator/apple-touch-icon.png",
+      "src": "./apple-touch-icon.png",
       "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
